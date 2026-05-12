@@ -1,0 +1,9 @@
+build/
+task
+*.o
+*.out
+result.txt
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
