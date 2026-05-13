@@ -1,6 +1,9 @@
 #include <fstream>
 #include <string>
 
+#include "dungeon.h"
+#include "alice_bot.h"
+
 int main(int argc, char* argv[]) {
     std::string inputFile = "in.txt";
 
@@ -8,19 +11,22 @@ int main(int argc, char* argv[]) {
         inputFile = argv[1];
     }
 
-    std::ifstream fin(inputFile);
     std::ofstream fout("result.txt");
 
     if (!fout.is_open()) {
         return 1;
     }
 
-    if (!fin.is_open()) {
-        fout << inputFile << '\n';
+    InputData input;
+    std::string badLine;
+
+    if (!readInput(inputFile, input, badLine)) {
+        fout << badLine << '\n';
         return 0;
     }
 
-    fout << "result 0 0 0 0 0\n";
+    AliceBot bot(input, fout);
+    bot.run();
 
     return 0;
 }
